@@ -1,0 +1,53 @@
+@use '../variables' as *;
+
+.nav-bar {
+   position: absolute;
+   top: 0;
+   z-index: 9;
+   box-sizing: border-box;
+
+   display: flex;
+   align-items: center;
+   justify-content: flex-start;
+   gap: 50px;
+
+   background: $color--dark;
+   height: $header-height;
+   width: 100vw;
+   padding: 0.75rem 3rem;
+
+   &__brand {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 20px;
+   }
+
+   &__links {
+      ul {
+         display: flex;
+         flex-direction: row;
+         justify-content: space-between;
+         gap: 30px;
+         list-style: none;
+      }
+
+      a {
+         color: $color--grey;
+         text-decoration: none;
+         font-size: 18px;
+
+         &:hover {
+            color: $color-primary--accent;
+         }
+
+         &[aria-current='page'] {
+            color: $color-primary--teal;
+            font-weight: 700;
+            &:hover {
+               color: $color-primary--accent;
+            }
+         }
+      }
+   }
+}
